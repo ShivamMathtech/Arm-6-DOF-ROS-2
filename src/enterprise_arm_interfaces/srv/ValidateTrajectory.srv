@@ -1,0 +1,7 @@
+trajectory_msgs/JointTrajectory trajectory
+bool collision_checked
+---
+bool valid
+uint32 invalid_point_index
+string error_code
+string message

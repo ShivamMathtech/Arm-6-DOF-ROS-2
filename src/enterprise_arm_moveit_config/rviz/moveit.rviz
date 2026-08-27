@@ -1,0 +1,38 @@
+Panels:
+  - Class: rviz_common/Displays
+  - Class: rviz_common/Help
+  - Class: moveit_rviz_plugin/MotionPlanning
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 20; 25; 34
+    Fixed Frame: world
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Workcell Grid
+      Enabled: true
+      Cell Size: 0.25
+    - Class: moveit_rviz_plugin/MotionPlanning
+      Name: MotionPlanning
+      Enabled: true
+      Planned Path:
+        Loop Animation: false
+        State Display Time: 0.05 s
+        Trajectory Topic: /display_planned_path
+      Planning Scene Topic: /monitored_planning_scene
+      Robot Description: robot_description
+      Planning Group: arm
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 2.4
+      Focal Point: {X: 0.5, Y: 0.0, Z: 0.5}
+      Pitch: 0.45
+      Yaw: 0.85
+Window Geometry:
+  Width: 1500
+  Height: 950

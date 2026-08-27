@@ -1,0 +1,14 @@
+std_msgs/Header header
+uint8 NORMAL=0
+uint8 WARNING=1
+uint8 NEAR_SINGULARITY=2
+uint8 SINGULAR=3
+uint8 singularity_level
+bool converged
+uint32 iterations
+float64 position_error
+float64 orientation_error
+float64 manipulability
+float64 condition_number
+float64 smallest_singular_value
+string detail

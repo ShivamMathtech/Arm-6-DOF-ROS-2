@@ -1,0 +1,8 @@
+geometry_msgs/PoseStamped target
+float64[6] seed
+float64 timeout
+---
+bool success
+float64[6] solution
+enterprise_arm_interfaces/KinematicsStatus status
+string message

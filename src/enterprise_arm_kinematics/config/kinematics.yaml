@@ -1,0 +1,7 @@
+arm_kinematics:
+  ros__parameters:
+    position_tolerance: 0.0001
+    orientation_tolerance: 0.001
+    damping: 0.01
+    max_iterations: 200
+    timeout_seconds: 0.15

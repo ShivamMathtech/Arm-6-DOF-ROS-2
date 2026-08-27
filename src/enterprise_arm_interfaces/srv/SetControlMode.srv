@@ -1,0 +1,9 @@
+uint8 POSITION=0
+uint8 VELOCITY=1
+uint8 EFFORT=2
+uint8 TRAJECTORY=3
+uint8 mode
+---
+bool success
+uint8 active_mode
+string message

@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <material name="arm_blue"><color rgba="0.055 0.24 0.46 1"/></material>
+  <material name="arm_dark"><color rgba="0.035 0.055 0.08 1"/></material>
+  <material name="arm_metal"><color rgba="0.55 0.60 0.64 1"/></material>
+  <material name="safety_orange"><color rgba="1.0 0.34 0.03 1"/></material>
+</robot>

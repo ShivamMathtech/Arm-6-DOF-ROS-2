@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="arm_revolute_joint" params="name parent child xyz axis limit damping:='0.8' friction:='0.15'">
+    <joint name="${name}" type="revolute">
+      <parent link="${parent}"/><child link="${child}"/>
+      <origin xyz="${xyz}" rpy="0 0 0"/><axis xyz="${axis}"/>
+      <limit lower="${limit['min_position']}" upper="${limit['max_position']}"
+             velocity="${limit['max_velocity']}" effort="${limit['max_effort']}"/>
+      <dynamics damping="${damping}" friction="${friction}"/>
+      <safety_controller soft_lower_limit="${limit['min_position'] + 0.03}"
+                         soft_upper_limit="${limit['max_position'] - 0.03}"
+                         k_position="20" k_velocity="10"/>
+    </joint>
+  </xacro:macro>
+
+  <joint name="world_to_base" type="fixed">
+    <parent link="world"/><child link="base_link"/><origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <xacro:arm_revolute_joint name="joint_1" parent="base_link" child="link_1" xyz="0 0 0.18" axis="0 0 1" limit="${limits['joint_1']}"/>
+  <xacro:arm_revolute_joint name="joint_2" parent="link_1" child="link_2" xyz="0 0 0.24" axis="0 1 0" limit="${limits['joint_2']}"/>
+  <xacro:arm_revolute_joint name="joint_3" parent="link_2" child="link_3" xyz="0.42 0 0" axis="0 1 0" limit="${limits['joint_3']}"/>
+  <xacro:arm_revolute_joint name="joint_4" parent="link_3" child="link_4" xyz="0.36 0 0" axis="1 0 0" limit="${limits['joint_4']}" damping="0.4"/>
+  <xacro:arm_revolute_joint name="joint_5" parent="link_4" child="link_5" xyz="0.12 0 0" axis="0 1 0" limit="${limits['joint_5']}" damping="0.35"/>
+  <xacro:arm_revolute_joint name="joint_6" parent="link_5" child="link_6" xyz="0.10 0 0" axis="1 0 0" limit="${limits['joint_6']}" damping="0.25"/>
+  <joint name="tool0_fixed" type="fixed">
+    <parent link="link_6"/><child link="tool0"/><origin xyz="0.10 0 0" rpy="0 0 0"/>
+  </joint>
+</robot>

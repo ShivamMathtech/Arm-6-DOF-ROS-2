@@ -1,0 +1,5 @@
+string operator_reason
+---
+bool success
+enterprise_arm_interfaces/SafetyStatus status
+string message

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<robot name="enterprise_arm_6dof" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="hardware_mode" default="mock"/>
+  <xacro:arg name="limits_file" default="$(find enterprise_arm_description)/config/joint_limits.yaml"/>
+  <xacro:arg name="initial_positions_file" default="$(find enterprise_arm_description)/config/initial_positions.yaml"/>
+  <xacro:arg name="controllers_file" default="$(find enterprise_arm_control)/config/controllers.yaml"/>
+
+  <xacro:property name="hardware_mode" value="$(arg hardware_mode)"/>
+  <xacro:property name="limits" value="${xacro.load_yaml('$(arg limits_file)')['joint_limits']}"/>
+  <xacro:property name="initial_positions" value="${xacro.load_yaml('$(arg initial_positions_file)')['initial_positions']}"/>
+
+  <xacro:include filename="$(find enterprise_arm_description)/urdf/materials.xacro"/>
+  <xacro:include filename="$(find enterprise_arm_description)/urdf/links/arm_links.xacro"/>
+  <xacro:include filename="$(find enterprise_arm_description)/urdf/joints/arm_joints.xacro"/>
+  <xacro:include filename="$(find enterprise_arm_description)/urdf/ros2_control.xacro"/>
+  <xacro:include filename="$(find enterprise_arm_description)/urdf/gazebo.xacro"/>
+
+  <xacro:enterprise_arm_ros2_control hardware_mode="${hardware_mode}" initial_positions="${initial_positions}"/>
+  <xacro:if value="${hardware_mode == 'simulation'}">
+    <xacro:enterprise_arm_gazebo controllers_file="$(arg controllers_file)"/>
+  </xacro:if>
+</robot>

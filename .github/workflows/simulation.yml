@@ -1,0 +1,30 @@
+name: simulation-smoke
+on:
+  workflow_dispatch:
+  pull_request:
+jobs:
+  gazebo-headless:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base-noble
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install simulation stack
+        shell: bash
+        run: |
+          apt-get update
+          apt-get install -y python3-colcon-common-extensions python3-rosdep ros-jazzy-moveit ros-jazzy-gz-ros2-control ros-jazzy-ros-gz ros-jazzy-ros2-controllers
+          rosdep update
+          rosdep install --from-paths src --ignore-src -r -y
+      - name: Build and probe graph
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build
+          source install/setup.bash
+          ros2 launch enterprise_arm_bringup full_system.launch.py gui:=false rviz:=false perception:=false > /tmp/arm-sim.log 2>&1 &
+          SIM_PID=$!
+          trap 'kill ${SIM_PID} || true' EXIT
+          sleep 30
+          timeout 15 ros2 topic echo /joint_states --once
+          ros2 control list_controllers
+          timeout 15 ros2 service call /arm/compute_fk enterprise_arm_interfaces/srv/ComputeFK "{joint_positions: [0.0, -0.6, 1.1, 0.0, 0.7, 0.0]}"

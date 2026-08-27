@@ -1,0 +1,5 @@
+simulation:
+  use_sim_time: true
+  world: workcell.sdf
+  update_rate: 250
+  gui: true

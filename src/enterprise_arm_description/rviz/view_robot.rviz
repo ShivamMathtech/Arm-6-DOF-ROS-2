@@ -1,0 +1,37 @@
+Panels:
+  - Class: rviz_common/Displays
+  - Class: rviz_common/Views
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 23; 28; 38
+    Fixed Frame: world
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Workcell Grid
+      Enabled: true
+      Cell Size: 0.25
+    - Class: rviz_default_plugins/RobotModel
+      Name: Enterprise Arm
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+    - Class: rviz_default_plugins/TF
+      Name: TF Tree
+      Enabled: true
+      Frame Timeout: 15
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 2.2
+      Focal Point:
+        X: 0.4
+        Y: 0.0
+        Z: 0.45
+      Pitch: 0.45
+      Yaw: 0.85
+Window Geometry:
+  Width: 1400
+  Height: 900

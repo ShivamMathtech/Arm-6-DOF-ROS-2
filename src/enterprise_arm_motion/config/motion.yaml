@@ -1,0 +1,7 @@
+arm_motion_server:
+  ros__parameters:
+    planning_group: arm
+    planning_attempts: 4
+    planning_timeout: 5.0
+    controller_action: /arm_controller/follow_joint_trajectory
+    use_sim_time: true

@@ -1,0 +1,5 @@
+arm_object_adapter:
+  ros__parameters:
+    default_dimensions: [0.06, 0.06, 0.10]
+    minimum_confidence: 0.5
+    use_sim_time: true

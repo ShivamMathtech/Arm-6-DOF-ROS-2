@@ -1,0 +1,14 @@
+robot:
+  name: enterprise_arm_6dof
+  base_frame: base_link
+  tool_frame: tool0
+  planning_group: arm
+  joint_names: [joint_1, joint_2, joint_3, joint_4, joint_5, joint_6]
+motion:
+  max_velocity_scale: 0.5
+  max_acceleration_scale: 0.5
+safety:
+  enable_joint_limits: true
+  enable_collision_checking: true
+  enable_singularity_detection: true
+  certified_controller: false

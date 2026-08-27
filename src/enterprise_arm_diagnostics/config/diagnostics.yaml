@@ -1,0 +1,5 @@
+arm_diagnostics:
+  ros__parameters:
+    publish_rate: 1.0
+    joint_state_stale_seconds: 0.5
+    use_sim_time: true

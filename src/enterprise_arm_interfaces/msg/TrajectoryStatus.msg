@@ -1,0 +1,13 @@
+std_msgs/Header header
+uint8 ACCEPTED=0
+uint8 VALIDATING=1
+uint8 EXECUTING=2
+uint8 COMPLETED=3
+uint8 FAILED=4
+uint8 CANCELLED=5
+uint8 status
+float32 progress
+float64 target_error
+builtin_interfaces/Duration planning_time
+builtin_interfaces/Duration execution_time
+string detail

@@ -1,0 +1,17 @@
+services:
+  arm:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: enterprise-arm-ros2:0.1.0
+    network_mode: host
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+      QT_X11_NO_MITSHM: "1"
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-42}
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ../:/workspace/industrial_arm_ros2:rw
+    stdin_open: true
+    tty: true
+    command: bash

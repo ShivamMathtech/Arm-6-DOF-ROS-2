@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="control_joint" params="joint_name initial_positions">
+    <joint name="${joint_name}">
+      <command_interface name="position">
+        <param name="min">${limits[joint_name]['min_position']}</param>
+        <param name="max">${limits[joint_name]['max_position']}</param>
+      </command_interface>
+      <command_interface name="velocity">
+        <param name="min">${-limits[joint_name]['max_velocity']}</param>
+        <param name="max">${limits[joint_name]['max_velocity']}</param>
+      </command_interface>
+      <command_interface name="effort">
+        <param name="min">${-limits[joint_name]['max_effort']}</param>
+        <param name="max">${limits[joint_name]['max_effort']}</param>
+      </command_interface>
+      <state_interface name="position"><param name="initial_value">${initial_positions[joint_name]}</param></state_interface>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="enterprise_arm_ros2_control" params="hardware_mode initial_positions">
+    <ros2_control name="EnterpriseArmSystem" type="system">
+      <hardware>
+        <xacro:if value="${hardware_mode == 'simulation'}"><plugin>gz_ros2_control/GazeboSimSystem</plugin></xacro:if>
+        <xacro:if value="${hardware_mode == 'mock'}">
+          <plugin>mock_components/GenericSystem</plugin>
+          <param name="calculate_dynamics">true</param>
+        </xacro:if>
+        <xacro:if value="${hardware_mode == 'real'}">
+          <plugin>enterprise_arm_hardware/RealArmHardware</plugin>
+          <param name="allow_activation">false</param>
+          <param name="transport">unconfigured</param>
+        </xacro:if>
+      </hardware>
+      <xacro:control_joint joint_name="joint_1" initial_positions="${initial_positions}"/>
+      <xacro:control_joint joint_name="joint_2" initial_positions="${initial_positions}"/>
+      <xacro:control_joint joint_name="joint_3" initial_positions="${initial_positions}"/>
+      <xacro:control_joint joint_name="joint_4" initial_positions="${initial_positions}"/>
+      <xacro:control_joint joint_name="joint_5" initial_positions="${initial_positions}"/>
+      <xacro:control_joint joint_name="joint_6" initial_positions="${initial_positions}"/>
+    </ros2_control>
+  </xacro:macro>
+</robot>

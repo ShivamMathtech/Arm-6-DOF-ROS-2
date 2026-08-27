@@ -1,0 +1,13 @@
+{
+  "name": "Enterprise Arm ROS 2 Jazzy",
+  "dockerComposeFile": "../docker/docker-compose.yml",
+  "service": "arm",
+  "workspaceFolder": "/workspace/industrial_arm_ros2",
+  "shutdownAction": "stopCompose",
+  "remoteUser": "root",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-iot.vscode-ros", "ms-vscode.cpptools", "ms-python.python"]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+float64[6] joint_positions
+---
+bool success
+geometry_msgs/PoseStamped pose
+float64[16] transform_row_major
+enterprise_arm_interfaces/KinematicsStatus status
+string message

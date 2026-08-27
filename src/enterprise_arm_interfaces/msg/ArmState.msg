@@ -1,0 +1,15 @@
+std_msgs/Header header
+uint8 UNINITIALIZED=0
+uint8 INITIALIZING=1
+uint8 READY=2
+uint8 PLANNING=3
+uint8 EXECUTING=4
+uint8 FAULT=5
+uint8 STOPPED=6
+uint8 state
+string state_label
+sensor_msgs/JointState joints
+bool motion_enabled
+string active_controller
+string fault_code
+string fault_message

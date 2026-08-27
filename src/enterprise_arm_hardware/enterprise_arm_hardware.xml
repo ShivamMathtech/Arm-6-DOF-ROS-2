@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<library path="enterprise_arm_hardware">
+  <class name="enterprise_arm_hardware/RealArmHardware"
+         type="enterprise_arm_hardware::RealArmHardware"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>Protocol-neutral, fail-closed extension point for a vendor hardware adapter.</description>
+  </class>
+</library>

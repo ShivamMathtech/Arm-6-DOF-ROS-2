@@ -1,0 +1,8 @@
+build
+install
+log
+.git
+*.bag
+*.db3
+*.mcap
+industrial_arm_ros2.zip

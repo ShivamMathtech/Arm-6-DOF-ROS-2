@@ -1,0 +1,7 @@
+arm_safety_supervisor:
+  ros__parameters:
+    collision_check_required: true
+    max_command_age_seconds: 0.5
+    max_trajectory_duration_seconds: 120.0
+    status_publish_rate: 5.0
+    software_safety_certified: false

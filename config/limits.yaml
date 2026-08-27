@@ -1,0 +1,55 @@
+joint_limits:
+  joint_1:
+    has_position_limits: true
+    min_position: -3.141592653589793
+    max_position: 3.141592653589793
+    has_velocity_limits: true
+    max_velocity: 2.0
+    has_acceleration_limits: true
+    max_acceleration: 4.0
+    max_effort: 180.0
+  joint_2:
+    has_position_limits: true
+    min_position: -2.35
+    max_position: 2.35
+    has_velocity_limits: true
+    max_velocity: 1.8
+    has_acceleration_limits: true
+    max_acceleration: 3.5
+    max_effort: 220.0
+  joint_3:
+    has_position_limits: true
+    min_position: -2.60
+    max_position: 2.60
+    has_velocity_limits: true
+    max_velocity: 2.0
+    has_acceleration_limits: true
+    max_acceleration: 4.0
+    max_effort: 160.0
+  joint_4:
+    has_position_limits: true
+    min_position: -3.141592653589793
+    max_position: 3.141592653589793
+    has_velocity_limits: true
+    max_velocity: 3.0
+    has_acceleration_limits: true
+    max_acceleration: 6.0
+    max_effort: 80.0
+  joint_5:
+    has_position_limits: true
+    min_position: -2.10
+    max_position: 2.10
+    has_velocity_limits: true
+    max_velocity: 3.0
+    has_acceleration_limits: true
+    max_acceleration: 6.0
+    max_effort: 70.0
+  joint_6:
+    has_position_limits: true
+    min_position: -6.283185307179586
+    max_position: 6.283185307179586
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_acceleration_limits: true
+    max_acceleration: 8.0
+    max_effort: 45.0

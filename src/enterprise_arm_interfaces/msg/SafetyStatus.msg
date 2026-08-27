@@ -1,0 +1,13 @@
+std_msgs/Header header
+uint8 NORMAL=0
+uint8 STOP_REQUESTED=1
+uint8 STOPPED=2
+uint8 RESET_REQUIRED=3
+uint8 estop_state
+bool motion_permitted
+bool command_fresh
+bool collision_free
+bool joint_limits_ok
+bool controller_ok
+string fault_code
+string detail
